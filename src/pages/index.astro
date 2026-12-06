@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Portrait from '../assets/Max_1.jpg';
+import Layout from '../layouts/BaseLayout.astro';
+import TypeWriter from '../components/TypeWriter.astro';
+import Introduction from '../components/Introduction.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+const [latest] = (await getCollection('blog')).sort((a,b) => +b.data.pubDate - +a.data.pubDate);
+---
+<Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <TypeWriter />
+        <Introduction />
+        <a class="text-link" href="/about/">Mehr über mich</a>
+      </div>
+      <Image class="portrait" src={Portrait} widths={[360,620,880]} sizes="(max-width: 700px) 65vw, 290px" width={620} alt="Maximilian Dorn am Wasser" loading="eager" fetchpriority="high" />
+    </section>
+    <div class="home-list">
+      <section>
+        <h2>Projekte</h2>
+        <div><h3><a href="/projekte/#gap1">GAP1-Trainer</a></h3>
+        <p>Am GenoKolleg entwickeln wir zu dritt eine App, mit der wir für die erste Abschlussprüfung üben können.</p></div>
+      </section>
+      {latest && <section>
+        <h2>Blog</h2>
+        <div><h3><a href={'/blog/'+latest.id+'/'}>{latest.data.title}</a></h3><p>{latest.data.description}</p></div>
+      </section>}
+    </div>
+  </div>
+</Layout>

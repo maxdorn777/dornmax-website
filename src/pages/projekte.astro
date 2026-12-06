@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import { GITHUB_LINK } from '../consts';
+---
+<Layout title="Projekte · Maximilian Dorn" description="Der GAP1-Trainer und meine Website mit Astro.">
+  <div class="wrap">
+    <header class="page-head"><h1>Projekte</h1></header>
+    <article id="gap1" class="split">
+      <h2>GAP1-Trainer</h2>
+      <div class="bodycopy">
+        <p>Am GenoKolleg entwickeln wir zu dritt eine Lernapp für den ersten Teil der Abschlussprüfung für Bankkaufleute.</p>
+        <p>Der Prototyp enthält vier Auswahlfragen und vier Rechenaufgaben. Wer eine Antwort eingibt, sieht anschließend die Erklärung oder den Rechenweg. Die App merkt sich auch falsche Antworten. Der Lernstand bleibt auf dem eigenen Gerät.</p>
+        <p class="tech">React Native, Expo, TypeScript und SQLite</p>
+      </div>
+    </article>
+    <article class="split">
+      <h2>Meine Website</h2>
+      <div class="bodycopy">
+        <p>Diese Seite habe ich mit Astro gebaut. Meine Blogbeiträge schreibe ich in Markdown. Aus denselben Dateien erstellt Astro die Artikelseiten und den RSS-Feed.</p>
+        <a class="text-link" href={GITHUB_LINK} rel="noreferrer">Mein GitHub-Profil</a>
+      </div>
+    </article>
+  </div>
+</Layout>

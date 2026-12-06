@@ -1,0 +1,9 @@
+---
+import { NAME } from '../consts';
+import SocialLinks from './SocialLinks.astro';
+---
+<footer class="wrap foot">
+  <span>© {new Date().getFullYear()} {NAME}</span>
+  <nav aria-label="Fußnavigation"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutzerklärung</a><a href="/rss.xml">RSS</a></nav>
+  <SocialLinks />
+</footer>

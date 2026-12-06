@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+---
+
+<BaseLayout
+    title={title}
+    description={description}
+    image={heroImage}
+>
+    <main>
+        <article>
+            <div class="portrait">
+                {heroImage && (
+                    <Image
+                        width={400}
+                        height={600}
+                        src={heroImage}
+                        alt="Porträt"
+                    />
+                )}
+            </div>
+
+            <div class="prose">
+                <div class="title">
+                    <div class="date">
+                        <FormattedDate date={pubDate} />
+
+                        {updatedDate && (
+                            <div class="last-updated-on">
+                                Zuletzt aktualisiert am
+                                <FormattedDate date={updatedDate} />
+                            </div>
+                        )}
+                    </div>
+
+                    <h1>{title}</h1>
+                    <hr />
+                </div>
+
+                <slot />
+            </div>
+        </article>
+    </main>
+</BaseLayout>
+
+<style>
+    main {
+        width: calc(100% - 2em);
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .prose {
+        width: 720px;
+        max-width: calc(100% - 2em);
+        margin: auto;
+        padding: 1em;
+        color: rgb(var(--gray-dark));
+    }
+
+    .title {
+        margin-bottom: 1em;
+        padding: 1em 0;
+        text-align: center;
+        line-height: 1;
+    }
+
+    .title h1 {
+        margin: 0 0 0.5em 0;
+    }
+
+    .date {
+        margin-bottom: 0.5em;
+        color: rgb(var(--gray));
+    }
+
+    .last-updated-on {
+        font-style: italic;
+    }
+
+    .portrait {
+        display: flex;
+        justify-content: center;
+        margin: 2rem auto;
+    }
+
+    .portrait img {
+        width: 300px;
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+</style>

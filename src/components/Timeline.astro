@@ -1,0 +1,38 @@
+---
+const career = [
+  {
+    year: '2027', title: 'Wirtschaftsinformatik in Hagen',
+    description: 'Für das Sommersemester habe ich die Immatrikulation an der FernUniversität in Hagen beantragt',
+  },
+  {
+    year: '2026', title: 'Datenanalyse und Bankausbildung',
+    description: 'Den ersten Teil der Abschlussprüfung habe ich mit 93 % bestanden und meine Ausbildung auf zwei Jahre verkürzt. Bei der GenoAkademie habe ich die Weiterbildung zum Datenanalysten und -manager abgeschlossen',
+  },
+  {
+    year: '2025', title: 'Ausbildung zum Bankkaufmann',
+    description: 'Im August habe ich meine Ausbildung bei einer Volksbank angefangen',
+  },
+  {
+    year: '2024', title: 'Wirtschaftsingenieurwesen',
+    description: 'An der Hochschule Ruhr West habe ich Wirtschaftsingenieurwesen mit Schwerpunkt Energiesysteme studiert. Das Studium habe ich ohne Abschluss beendet',
+  },
+];
+---
+<ol class="timeline">
+  {career.map(({ year, title, description }) => (
+    <li><span class="year">{year}</span><div class="station"><h3>{title}</h3><p>{description}</p></div></li>
+  ))}
+</ol>
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('arrived');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+    document.querySelectorAll('.timeline li').forEach(el => observer.observe(el));
+  }
+</script>

@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import { NAME, CONTACT } from '../consts';
+---
+<Layout title="Datenschutzerklärung · Maximilian Dorn" description="Wie dornmax.de beim Seitenaufruf und bei Kontakt per E-Mail personenbezogene Daten verarbeitet.">
+  <div class="wrap">
+    <header class="page-head"><h1 class="legal-title">Datenschutz&shy;erklärung</h1></header>
+    <div class="prose legal">
+      <h2>Verantwortlicher</h2>
+      <address>
+        {NAME}<br />
+        {CONTACT.street}<br />
+        {CONTACT.city}, Deutschland<br />
+        <a href={'mailto:' + CONTACT.email}>{CONTACT.email}</a>
+      </address>
+
+      <h2>Besuch der Website</h2>
+      <p>Ich hoste dornmax.de über GitHub Pages. Du kannst die Website ohne Anmeldung besuchen. Beim Aufruf erhält GitHub die angeforderte Seitenadresse und die IP-Adresse deiner Verbindung. Die IP-Adresse ist technisch erforderlich, damit die Inhalte an deinen Browser übertragen werden können. Für den Besuch bist du weder gesetzlich noch vertraglich zur Angabe persönlicher Daten verpflichtet.</p>
+      <p>Ich nutze den Hostingdienst, um die Website zuverlässig bereitzustellen und vor Missbrauch zu schützen. Rechtsgrundlage ist mein berechtigtes Interesse an diesen Zwecken gemäß Art. 6 Abs. 1 Buchst. f DSGVO. GitHub protokolliert die IP-Adressen von Besuchern zu Sicherheitszwecken. Für diese Protokolle nennt die Dokumentation zu GitHub Pages keine feste Speicherfrist. GitHub richtet die Aufbewahrung nach dem jeweiligen Verarbeitungszweck und gesetzlichen Pflichten aus.</p>
+      <p>Empfänger der Verbindungsdaten sind GitHub und die für die Auslieferung eingesetzten Dienstleister. GitHub nennt in seiner Datenschutzerklärung GitHub B.V. in den Niederlanden und GitHub, Inc. in den USA. Daten können in den USA verarbeitet werden. GitHub stützt erfasste Übermittlungen auf den Angemessenheitsbeschluss zum EU-US-Datenschutzrahmen und verwendet, soweit einschlägig, EU-Standardvertragsklauseln. Einzelheiten und Angaben zu den Garantien findest du bei GitHub.</p>
+      <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Datenerhebung bei GitHub Pages</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutz und internationale Datenübermittlungen bei GitHub</a></p>
+
+      <h2>Cookies und externe Inhalte</h2>
+      <p>Diese Website setzt keine eigenen Cookies und verwendet keine Analyse- oder Werbedienste. Bilder und Skripte werden über die Website ausgeliefert. Die Schrift stammt von deinem Gerät. Die Links zu LinkedIn und GitHub öffnen die jeweiligen Profile, wenn du sie anklickst. Auf dieser Website sind keine Inhalte dieser Profile eingebettet.</p>
+
+      <h2>Wenn du mir eine E-Mail schreibst</h2>
+      <p>Der Kontakt ist freiwillig. Du entscheidest, welche Angaben du mir schickst. Ich verwende deine Absenderadresse, deine Nachricht und gegebenenfalls mitgesendete Anhänge, um dein Anliegen zu bearbeiten. Ohne erreichbare Antwortadresse kann ich dir per E-Mail nicht antworten.</p>
+      <p>Bei allgemeinen Fragen beruht die Verarbeitung auf meinem berechtigten Interesse, eingehende Anfragen zu beantworten (Art. 6 Abs. 1 Buchst. f DSGVO). Geht es um die Erfüllung eines Vertrags mit dir oder um vorvertragliche Schritte auf deine Anfrage, gilt Art. 6 Abs. 1 Buchst. b DSGVO.</p>
+      <p>Für allgemeine Anfragen gibt es in meinem Postfach derzeit keine feste Löschfrist. Auch beantwortete Nachrichten bleiben gespeichert, bis ich sie manuell lösche. Ob eine weitere Aufbewahrung erforderlich ist, richtet sich nach dem konkreten Anliegen, absehbaren Rückfragen, etwaigen gesetzlichen Aufbewahrungspflichten und der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Du kannst mich unter der oben genannten E-Mail-Adresse um Löschung bitten.</p>
+      <p>Für mein Postfach nutze ich Outlook.com von Microsoft. Microsoft verarbeitet die für die Zustellung und Speicherung der E-Mail erforderlichen Daten. Dabei können Daten auch in die USA übermittelt werden. Informationen zu Empfängern, zum EU-US-Datenschutzrahmen und zu den eingesetzten Standardvertragsklauseln findest du in den <a href="https://www.microsoft.com/de-de/privacy/privacystatement">Datenschutzbestimmungen von Microsoft</a>.</p>
+
+      <h2>Deine Rechte</h2>
+      <p>Du kannst Auskunft über deine personenbezogenen Daten und die Berichtigung unrichtiger Angaben verlangen. Unter den gesetzlichen Voraussetzungen hast du außerdem das Recht auf Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Dafür kannst du dich unter der oben genannten Adresse an mich wenden.</p>
+      <h3>Widerspruch</h3>
+      <p>Wenn ich Daten auf Grundlage eines berechtigten Interesses verarbeite, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 Abs. 1 DSGVO). Dann endet diese Verarbeitung, es sei denn, ich kann zwingende schutzwürdige Gründe nachweisen, die deine Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
+      <h3>Beschwerde</h3>
+      <p>Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel bei der <a href="https://www.ldi.nrw.de/kontakt">Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen</a>.</p>
+      <p class="byline">Stand: <time datetime="2026-12-04">4. Dezember 2026</time></p>
+    </div>
+  </div>
+</Layout>

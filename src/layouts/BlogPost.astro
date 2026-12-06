@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Layout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { NAME } from '../consts';
+type Props = CollectionEntry<'blog'>['data'];
+const {
+    title,
+    description,
+    pubDate,
+    updatedDate,
+    heroImage,
+    heroImageCredit,
+    heroImageCreditUrl,
+    heroImageAlt
+} = Astro.props;
+---
+<Layout title={title + ' · ' + NAME} description={description} image={heroImage} article>
+  <article class="wrap">
+    <header class="page-head">
+      <h1 class="article-title">{title}</h1>
+      <p class="lead">{description}</p>
+      <p class="byline">{NAME} · <FormattedDate date={pubDate} />{updatedDate && <> · aktualisiert am <FormattedDate date={updatedDate} /></>}</p>
+    </header>
+      {heroImage && (
+          <figure class="hero-image">
+              <Image
+                  width={1020}
+                  height={510}
+                  src={heroImage}
+                  alt={heroImageAlt ?? ''}
+              />
+
+              {heroImageCredit && (
+                  <figcaption class="hero-image-credit">
+                      Foto: {heroImageCreditUrl ? (
+                          <a
+                              href={heroImageCreditUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                          >
+                              {heroImageCredit}
+                          </a>
+                      ) : (
+                          heroImageCredit
+                      )}
+                  </figcaption>
+              )}
+          </figure>
+      )}
+    <div class="prose reading"><slot /><p><a href="/blog/">Zur Blogübersicht</a></p></div>
+  </article>
+</Layout>
+
+<style>
+  .hero-image {
+    margin: 0;
+}
+
+.hero-image-credit {
+    margin-top: 8px;
+    padding: 0 4px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: inherit;
+    opacity: 0.65;
+    text-align: right;
+}
+
+.hero-image-credit a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.hero-image-credit a:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.hero-image img {
+    filter: grayscale(100%);
+}
+
+.hero-image img:hover {
+    filter: grayscale(100%);
+}
+
+.hero-image img {
+    filter: grayscale(100%) contrast(1.1);
+}
+
+.hero-image img:hover {
+    filter: grayscale(100%) contrast(1.1);
+}
+</style>

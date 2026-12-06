@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import { NAME, CONTACT } from '../consts';
+---
+<Layout title="Impressum · Maximilian Dorn" description="Anbieter, Kontakt und redaktionelle Verantwortung für dornmax.de.">
+  <div class="wrap">
+    <header class="page-head"><h1>Impressum</h1></header>
+    <div class="prose legal">
+      <h2>Anbieter und Kontakt</h2>
+      <address>
+        {NAME}<br />
+        {CONTACT.street}<br />
+        {CONTACT.city}<br />
+        Deutschland
+      </address>
+      <p>E-Mail: <a href={'mailto:' + CONTACT.email}>{CONTACT.email}</a></p>
+
+      <h2>Redaktionelle Verantwortung</h2>
+      <p>Für die redaktionellen Inhalte ist gemäß § 18 Abs. 2 MStV {NAME} verantwortlich. Es gilt die oben genannte Anschrift.</p>
+    </div>
+  </div>
+</Layout>

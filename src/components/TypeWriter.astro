@@ -1,0 +1,47 @@
+---
+const lines = ['Hi, ich bin', 'Maximilian', 'Dorn :)'];
+---
+<div class="typewriter">
+  <h1 class="greeting" aria-label={lines.join(' ')}>
+    {lines.map(line => <span class="type-line" aria-hidden="true"><span class="measure">{line}</span><span class="ink" data-line={line}>{line}</span></span>)}
+  </h1>
+  <button class="motion" type="button" aria-label="Schreibanimation pausieren" title="Schreibanimation pausieren" hidden><span aria-hidden="true">Ⅱ</span></button>
+</div>
+
+<script>
+  const letters = Array.from(document.querySelectorAll<HTMLElement>('[data-line]'));
+  const button = document.querySelector<HTMLButtonElement>('.motion');
+  if (letters.length && button) {
+    const lines = letters.map(el => el.dataset.line!);
+    const length = lines.reduce((n, line) => n + line.length, 0);
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number;
+    let paused = false;
+    function draw(count: number) {
+      for (const [i, el] of letters.entries()) {
+        el.textContent = lines[i].slice(0, Math.max(0, count));
+        count -= lines[i].length;
+      }
+    }
+    function tick(count: number, direction: number) {
+      draw(count);
+      if (count === length) direction = -1;
+      if (count === 0) direction = 1;
+      timer = window.setTimeout(() => tick(count + direction, direction),
+        count === length ? 4600 : count === 0 ? 240 : direction > 0 ? 76 : 36);
+    }
+    function refresh() {
+      clearTimeout(timer);
+      draw(length);
+      button!.hidden = preference.matches;
+      const label = paused ? 'Schreibanimation fortsetzen' : 'Schreibanimation pausieren';
+      button!.setAttribute('aria-label', label);
+      button!.title = label;
+      button!.firstElementChild!.textContent = paused ? '▷' : 'Ⅱ';
+      if (!paused && !preference.matches) tick(1, 1);
+    }
+    button.addEventListener('click', () => { paused = !paused; refresh(); });
+    preference.addEventListener('change', refresh);
+    refresh();
+  }
+</script>

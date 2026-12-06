@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+const posts = (await getCollection('blog')).sort((a,b) => +b.data.pubDate - +a.data.pubDate);
+---
+<Layout title="Blog · Maximilian Dorn" description="Deutschsprachige Beiträge zu Bankwesen, Volkswirtschaft und Technik.">
+  <div class="wrap"><header class="page-head"><h1>Blog</h1></header>
+  {posts.map(post => <article class="story-row">
+    {post.data.heroImage && <a class="story-image" href={'/blog/'+post.id+'/'} aria-label={post.data.title}><Image src={post.data.heroImage} width={760} alt="" /></a>}
+    <div><p class="meta"><FormattedDate date={post.data.pubDate} /></p><h2><a href={'/blog/'+post.id+'/'}>{post.data.title}</a></h2><p>{post.data.description}</p></div>
+  </article>)}</div>
+</Layout>

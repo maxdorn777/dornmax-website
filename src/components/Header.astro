@@ -1,0 +1,12 @@
+---
+import HeaderLink from './HeaderLink.astro';
+import SocialLinks from './SocialLinks.astro';
+import { NAME } from '../consts';
+---
+<header class="wrap mast">
+  <a class="brand" href="/" aria-label="Maximilian Dorn – Startseite"><span>{NAME}</span></a>
+  <nav class="primary" aria-label="Hauptnavigation">
+    <HeaderLink href="/">Start</HeaderLink><HeaderLink href="/about/">Über mich</HeaderLink><HeaderLink href="/projekte/">Projekte</HeaderLink><HeaderLink href="/blog/">Blog</HeaderLink>
+  </nav>
+  <div class="head-social"><SocialLinks /></div>
+</header>
